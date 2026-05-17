@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom), 16px);
+  }
+  .pt-safe {
+    padding-top: max(env(safe-area-inset-top), 16px);
+  }
+  .mb-safe {
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+:root {
+  /* iOS System Font */
+  --font-ios: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* iOS Dark Mode Colors */
+  --bg: #000000;
+  --bg-elevated: #1C1C1E; /* Grouped background */
+  --bg-card: #1C1C1E;
+  --bg-card-hover: #2C2C2E;
+  
+  --border: #38383A;
+  --border-strong: #48484A;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #EBEBF5;
+  --text-muted: #8E8E93;
+
+  /* iOS Accents (Dark Mode) */
+  --ios-blue: #0A84FF;
+  --ios-green: #30D158;
+  --ios-red: #FF453A;
+  --ios-orange: #FF9F0A;
+  --ios-purple: #BF5AF2;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-ios);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* iOS prevents text size inflation */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ─── iOS List / Card ───────────────────────────────────────── */
+.ios-card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ios-list-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border-bottom: 0.5px solid var(--border);
+}
+.ios-list-row:last-child {
+  border-bottom: none;
+}
+.ios-list-row:active {
+  background: var(--bg-card-hover);
+}
+
+/* ─── Siffror ─────────────────────────────────── */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Animationer ───────────────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: slideUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* ─── Knappar ───────────────────────────────────────────────── */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--ios-blue);
+  color: #fff;
+  font-weight: 600;
+  font-size: 17px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  transition: opacity 0.2s, transform 0.1s;
+  width: 100%;
+}
+.btn-primary:active { opacity: 0.7; transform: scale(0.98); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ios-blue);
+  font-weight: 500;
+  font-size: 17px;
+  background: transparent;
+  transition: opacity 0.2s;
+}
+.btn-ghost:active { opacity: 0.5; }
+
+/* ─── Input-fält ────────────────────────────────────────────── */
+.input-field {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-size: 17px;
+  color: var(--text-primary);
+  font-family: var(--font-ios);
+  outline: none;
+  appearance: none;
+  text-align: right;
+}
+.input-field::placeholder { color: var(--text-muted); }
+
+/* Remove default iOS input background */
+input, select, textarea {
+  border-radius: 0;
+  background: transparent;
+  color-scheme: dark; /* Ensures system UI like date pickers are dark */
+}
+
+/* Fix for Select Menus looking weird on mobile */
+select.input-field {
+  padding-right: 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238E8E93'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M8 9l4-4 4 4m0 6l-4 4-4-4'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  background-size: 14px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ─── Etiketter ─────────────────────────────────────────────── */
+.label {
+  font-size: 17px;
+  color: var(--text-primary);
+  margin-bottom: 0;
+}
+
+/* ─── Badge / Tag ───────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.badge-green { background: rgba(48,209,88,0.15); color: var(--ios-green); }
+.badge-red   { background: rgba(255,69,58,0.15); color: var(--ios-red); }
+.badge-blue  { background: rgba(10,132,255,0.15); color: var(--ios-blue); }
+.badge-muted { background: var(--bg-card-hover); color: var(--text-muted); }
+
+.divider { border: none; border-top: 0.5px solid var(--border); margin: 0; }
